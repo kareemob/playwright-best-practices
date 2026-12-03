@@ -7,7 +7,7 @@ This folder is a **shared knowledge base** on Playwright best practices, written
 1. **It's the source of truth.** When answering a Playwright question or writing Playwright code with the owner, check the relevant article first and follow its rules. Cite it as `file.md` (section) so the owner can trace the reasoning.
 2. **Keep it consistent.** If an answer or a new article would contradict an existing one, point out the conflict. Don't quietly pick a side. Then update the older article or flag it.
 3. **Grow it, don't duplicate it.** Before writing a new article, check whether the topic belongs in an existing one. Add cross-links rather than re-explaining.
-4. **Keep the index current.** Whenever an article is added, renamed, or gets a new key rule, update the index and "Core rules" below, and the article tables in `README.md`. Links in the README use `%20` for folder names with a space (`playwright%20configs/`, `playwright%20actions/`).
+4. **Keep the index current.** Whenever an article is added, renamed, or gets a new key rule, update the index and "Core rules" below, and the article tables in `README.md`. Links in the README use `%20` for folder names with a space (`playwright%20configs/`, `playwright%20actions/`, `playwright%20page%20object%20model/`).
 5. **Verify against current Playwright.** If an article looks outdated against current Playwright docs or behavior, say so and propose an edit.
 
 ## Index
@@ -52,6 +52,12 @@ This folder is a **shared knowledge base** on Playwright best practices, written
 | `playwright actions/02-dialogs-iframes-new-tabs.md` | Dialogs (auto-dismissed, `page.on`/`once`), `frameLocator`, new tabs with `waitForEvent('page')`, diagnosis table |
 | `playwright actions/03-actions-reference.md` | Syntax and options for every action, key names, `selectOption`, `setInputFiles`, `dragTo` fallback, shared options |
 
+### Page Object Model (`playwright page object model/`)
+| File | Topic |
+|---|---|
+| `playwright page object model/01-why-page-object-model.md` | The problem POM solves, its four costs (indirection, God Object, fragile inheritance, premature abstraction), when it's worth it |
+| `playwright page object model/02-framework-structure.md` | Folder roles, minimal `BasePage`, Base Test as `base.extend`, Components take a `Locator`, pure Helpers, composition over inheritance |
+
 ## Core rules (quick reference, details in the articles)
 
 **Test planning** (`12-what-to-automate.md`)
@@ -84,6 +90,13 @@ This folder is a **shared knowledge base** on Playwright best practices, written
 - Elements inside an iframe need `frameLocator`. A new tab needs `context().waitForEvent('page')`, with the promise prepared before the click. If you only need the link target, check the `href` instead.
 - Use `fill` for typing, `check`/`uncheck` for checkboxes (they verify the result), and `pressSequentially` only for fields that react to each keystroke. `selectOption` works only on a native `<select>`, and `setInputFiles` must target the `input[type=file]` itself.
 
+**Page Object Model** (`playwright page object model/`)
+- POM puts knowledge of a screen in one place. Use it when more than one spec touches the screen, the screen is stable, and the team is more than one person.
+- Add `test.step` inside Page Object methods to offset indirection. Split large pages into Components instead of growing a God Object.
+- Keep `BasePage` only for what applies to every page without exception. Abstract on the third repetition, not before.
+- Inheritance is for pages, fixtures are for tests (the Base Test is `base.extend`). Prefer composition: a page owns its Components instead of inheriting them.
+- Helpers are pure logic: no `page`, no `request`. A function that takes `page` belongs in a Page Object or a fixture. Don't create a catch-all `utils.ts`.
+
 **Annotations** (`06-test-annotations-reference.md`)
 - `skip` means the environment isn't suitable. `fixme` means the test is broken. `fail` marks a known bug.
 - `test.only` must always be paired with `forbidOnly: !!process.env.CI`.
@@ -115,4 +128,4 @@ Style:
 - Use TypeScript code blocks.
 - Use `> **Important**` / `> **Tip**` callouts.
 - Use decision tables for "when to use what" questions.
-- File names are kebab-case `.md`, prefixed with a two-digit order number (`01-`, `02-`, ...). Numbering is separate for the main folder and for each subfolder. Config and CI topics go in `playwright configs/`. Action topics go in `playwright actions/`.
+- File names are kebab-case `.md`, prefixed with a two-digit order number (`01-`, `02-`, ...). Numbering is separate for the main folder and for each subfolder. Config and CI topics go in `playwright configs/`. Action topics go in `playwright actions/`. Page Object Model topics go in `playwright page object model/`.

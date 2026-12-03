@@ -52,6 +52,12 @@ Each article starts from a problem you hit in real automation work. It explains 
 | [Dialogs, iFrames, and New Tabs](playwright%20actions/02-dialogs-iframes-new-tabs.md) | The three reasons a correct locator finds nothing, and how to handle each one |
 | [Complete Actions Reference](playwright%20actions/03-actions-reference.md) | The syntax and options for every action, plus the mistakes that make tests flaky |
 
+### Page Object Model
+| Article | What you'll learn |
+|---|---|
+| [Why the Page Object Model](playwright%20page%20object%20model/01-why-page-object-model.md) | The problem POM solves, the four costs it brings, and when it's worth it |
+| [Framework Structure](playwright%20page%20object%20model/02-framework-structure.md) | Where Base Page, Components, Helpers, and Fixtures belong, and why composition beats inheritance |
+
 ## The rules in one minute
 
 - **Locators:** `getByRole` → `getByLabel` → `getByPlaceholder`/`getByText` → `getByTestId` → CSS. Never XPath.
