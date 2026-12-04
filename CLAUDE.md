@@ -7,7 +7,7 @@ This folder is a **shared knowledge base** on Playwright best practices, written
 1. **It's the source of truth.** When answering a Playwright question or writing Playwright code with the owner, check the relevant article first and follow its rules. Cite it as `file.md` (section) so the owner can trace the reasoning.
 2. **Keep it consistent.** If an answer or a new article would contradict an existing one, point out the conflict. Don't quietly pick a side. Then update the older article or flag it.
 3. **Grow it, don't duplicate it.** Before writing a new article, check whether the topic belongs in an existing one. Add cross-links rather than re-explaining.
-4. **Keep the index current.** Whenever an article is added, renamed, or gets a new key rule, update the index and "Core rules" below, and the article tables in `README.md`. Links in the README use `%20` for folder names with a space (`playwright%20configs/`, `playwright%20actions/`, `playwright%20page%20object%20model/`).
+4. **Keep the index current.** Whenever an article is added, renamed, or gets a new key rule, update the index and "Core rules" below, and the article tables in `README.md`. Links in the README use `%20` for folder names with a space (`playwright%20configs/`, `playwright%20actions/`, `playwright%20page%20object%20model/`, `playwright%20api%20testing/`).
 5. **Verify against current Playwright.** If an article looks outdated against current Playwright docs or behavior, say so and propose an edit.
 
 ## Index
@@ -57,6 +57,14 @@ This folder is a **shared knowledge base** on Playwright best practices, written
 |---|---|
 | `playwright page object model/01-why-page-object-model.md` | The problem POM solves, its four costs (indirection, God Object, fragile inheritance, premature abstraction), when it's worth it |
 | `playwright page object model/02-framework-structure.md` | Folder roles, minimal `BasePage`, Base Test as `base.extend`, Components take a `Locator`, pure Helpers, composition over inheritance |
+| `playwright page object model/03-pom-vs-fixtures-vs-helpers.md` | Which tool for which job, decision table, fixture that returns a ready Page Object, four common mistakes |
+
+### API Testing (`playwright api testing/`)
+| File | Topic |
+|---|---|
+| `playwright api testing/01-why-api-testing-in-playwright.md` | One tool instead of four, set up via API and verify via UI, building blocks, when a dedicated API tool is better |
+| `playwright api testing/02-request-fixture-reference.md` | Request methods and options, reading `APIResponse`, `request` vs `page.request` vs `newContext`, `toBeOK()` |
+| `playwright api testing/03-auth-tokens.md` | Where the token lives, `Bearer` header, authenticated context in a fixture, token expiry and 401 retry, keeping credentials out of Git |
 
 ## Core rules (quick reference, details in the articles)
 
@@ -96,6 +104,17 @@ This folder is a **shared knowledge base** on Playwright best practices, written
 - Keep `BasePage` only for what applies to every page without exception. Abstract on the third repetition, not before.
 - Inheritance is for pages, fixtures are for tests (the Base Test is `base.extend`). Prefer composition: a page owns its Components instead of inheriting them.
 - Helpers are pure logic: no `page`, no `request`. A function that takes `page` belongs in a Page Object or a fixture. Don't create a catch-all `utils.ts`.
+- Page Object = screen knowledge, Fixture = time (setup and cleanup), Helper = neither. A function is a Helper only if it would still work with Playwright removed.
+- Keep Page Objects dumb: no login, no data generation, no API calls. The common shape is a fixture that returns a ready, logged-in Page Object. Assertions stay in the test, not in the Page Object.
+
+**API testing** (`playwright api testing/`)
+- Set up via the API, verify via the UI. Setup steps that aren't what the test checks should not go through screens.
+- Use Playwright for APIs that are part of the user journey you test. Use dedicated tools for contract testing, load testing, or APIs owned by a separate team.
+- Use `params` for query strings, never build them by hand. `status()`, `ok()` and `headers()` take no `await`; `json()`, `text()` and `body()` do.
+- `request` has no browser cookies; `page.request` shares the page's session. A context from `playwright.request.newContext()` must be disposed.
+- Assert with `await expect(res).toBeOK()`, not `expect(res.ok()).toBeTruthy()`. Use `failOnStatusCode: true` in setup steps, not in the tests themselves.
+- Send tokens as `Authorization: Bearer <token>`. Generate the token at runtime in a fixture that builds an authenticated context and disposes it; never put a token in `playwright.config`.
+- Retry once on 401 by regenerating the token, inside the client only. Credentials live in `.env` (ignored) and CI secrets; commit only `.env.example`.
 
 **Annotations** (`06-test-annotations-reference.md`)
 - `skip` means the environment isn't suitable. `fixme` means the test is broken. `fail` marks a known bug.
@@ -128,4 +147,4 @@ Style:
 - Use TypeScript code blocks.
 - Use `> **Important**` / `> **Tip**` callouts.
 - Use decision tables for "when to use what" questions.
-- File names are kebab-case `.md`, prefixed with a two-digit order number (`01-`, `02-`, ...). Numbering is separate for the main folder and for each subfolder. Config and CI topics go in `playwright configs/`. Action topics go in `playwright actions/`. Page Object Model topics go in `playwright page object model/`.
+- File names are kebab-case `.md`, prefixed with a two-digit order number (`01-`, `02-`, ...). Numbering is separate for the main folder and for each subfolder. Config and CI topics go in `playwright configs/`. Action topics go in `playwright actions/`. Page Object Model topics go in `playwright page object model/`. API testing topics go in `playwright api testing/`.

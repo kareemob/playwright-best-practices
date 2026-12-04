@@ -57,6 +57,14 @@ Each article starts from a problem you hit in real automation work. It explains 
 |---|---|
 | [Why the Page Object Model](playwright%20page%20object%20model/01-why-page-object-model.md) | The problem POM solves, the four costs it brings, and when it's worth it |
 | [Framework Structure](playwright%20page%20object%20model/02-framework-structure.md) | Where Base Page, Components, Helpers, and Fixtures belong, and why composition beats inheritance |
+| [POM vs Fixtures vs Helpers](playwright%20page%20object%20model/03-pom-vs-fixtures-vs-helpers.md) | Which tool answers which question, and how to combine them into a fixture that hands you a ready Page Object |
+
+### API Testing
+| Article | What you'll learn |
+|---|---|
+| [Why Test the API Inside Playwright](playwright%20api%20testing/01-why-api-testing-in-playwright.md) | Why one tool beats four, why setup belongs in the API, and when a dedicated API tool is the better choice |
+| [Complete `request` Fixture Reference](playwright%20api%20testing/02-request-fixture-reference.md) | Every request method and option, how to read the response, and when to use `request`, `page.request`, or `newContext` |
+| [Handling Auth Tokens](playwright%20api%20testing/03-auth-tokens.md) | Finding and passing the token, building an authenticated fixture, surviving token expiry, and keeping credentials out of Git |
 
 ## The rules in one minute
 
