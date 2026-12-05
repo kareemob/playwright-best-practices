@@ -65,6 +65,7 @@ Each article starts from a problem you hit in real automation work. It explains 
 | [Why Test the API Inside Playwright](playwright%20api%20testing/01-why-api-testing-in-playwright.md) | Why one tool beats four, why setup belongs in the API, and when a dedicated API tool is the better choice |
 | [Complete `request` Fixture Reference](playwright%20api%20testing/02-request-fixture-reference.md) | Every request method and option, how to read the response, and when to use `request`, `page.request`, or `newContext` |
 | [Handling Auth Tokens](playwright%20api%20testing/03-auth-tokens.md) | Finding and passing the token, building an authenticated fixture, surviving token expiry, and keeping credentials out of Git |
+| [storageState](playwright%20api%20testing/04-storage-state.md) | Skipping the login screen in every test, preparing the state via the API, handling multiple roles, and when not to skip login |
 
 ## The rules in one minute
 

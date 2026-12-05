@@ -65,6 +65,7 @@ This folder is a **shared knowledge base** on Playwright best practices, written
 | `playwright api testing/01-why-api-testing-in-playwright.md` | One tool instead of four, set up via API and verify via UI, building blocks, when a dedicated API tool is better |
 | `playwright api testing/02-request-fixture-reference.md` | Request methods and options, reading `APIResponse`, `request` vs `page.request` vs `newContext`, `toBeOK()` |
 | `playwright api testing/03-auth-tokens.md` | Where the token lives, `Bearer` header, authenticated context in a fixture, token expiry and 401 retry, keeping credentials out of Git |
+| `playwright api testing/04-storage-state.md` | Saving and loading `storageState`, `auth.setup.ts` + `dependencies`, login via API, multiple roles, when not to use it |
 
 ## Core rules (quick reference, details in the articles)
 
@@ -115,6 +116,8 @@ This folder is a **shared knowledge base** on Playwright best practices, written
 - Assert with `await expect(res).toBeOK()`, not `expect(res.ok()).toBeTruthy()`. Use `failOnStatusCode: true` in setup steps, not in the tests themselves.
 - Send tokens as `Authorization: Bearer <token>`. Generate the token at runtime in a fixture that builds an authenticated context and disposes it; never put a token in `playwright.config`.
 - Retry once on 401 by regenerating the token, inside the client only. Credentials live in `.env` (ignored) and CI secrets; commit only `.env.example`.
+- Skip UI login with `storageState` from an `auth.setup.ts` project plus `dependencies`. Save only after confirming login succeeded (`waitForURL`), and regenerate it on every run.
+- Use one state file per role. Clear the state (`{ cookies: [], origins: [] }`) in login, register, logout, and password-change tests.
 
 **Annotations** (`06-test-annotations-reference.md`)
 - `skip` means the environment isn't suitable. `fixme` means the test is broken. `fail` marks a known bug.
