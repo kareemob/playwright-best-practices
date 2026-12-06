@@ -19,6 +19,7 @@ Each article starts from a problem you hit in real automation work. It explains 
 | [Automation Project Structure](02-automation-project-structure.md) | Where every file goes: pages, components, fixtures, API clients, and test data |
 | [Playwright CLI Commands](03-playwright-cli-commands.md) | The `npx playwright` commands you'll use every day |
 | [What to Automate](12-what-to-automate.md) | Which flows deserve E2E tests, what order to build them in, and what "done" really means |
+| [Hybrid Testing: API vs UI](13-hybrid-testing-api-vs-ui.md) | Deciding whether a scenario belongs in the API, the UI, or both, and writing a three-step hybrid test |
 
 ### Writing Tests
 | Article | What you'll learn |

@@ -19,6 +19,7 @@ This folder is a **shared knowledge base** on Playwright best practices, written
 | `02-automation-project-structure.md` | Folder layout: `tests/`, `pages/`, `components/`, `fixtures/`, `clients/`, `models/`, `data/` |
 | `03-playwright-cli-commands.md` | Everyday `npx playwright` commands and quick reference |
 | `12-what-to-automate.md` | Which flows to automate with E2E, build order (Login first), and the definition of "done" |
+| `13-hybrid-testing-api-vs-ui.md` | What only the UI can prove vs what the API proves better, the pyramid inside the Playwright project, the three-step hybrid test |
 
 ### Writing tests
 | File | Topic |
@@ -72,6 +73,8 @@ This folder is a **shared knowledge base** on Playwright best practices, written
 **Test planning** (`12-what-to-automate.md`)
 - Automate the flow that someone would call you about if it broke. Leave validation messages to unit tests, visual details to visual testing, and third-party widgets out of E2E.
 - Build tests from least dependent to most dependent (Login first). A suite is "done" only when it passes in parallel, passes twice in a row without manual cleanup, passes on CI, has failures that are clear from the test name, and can be read by someone else without explanation.
+- If a scenario has no shape on the screen, test it via the API (data, validation rules, permissions, status codes). Use the UI to prove the user can do it.
+- Inside the project, aim for mostly API tests, a hybrid middle, and only 5–10 full UI journeys. A hybrid test is: set up via API → act and verify on screen → confirm via API, in that order.
 
 **Locators** (`10-locator-strategy.md`)
 - Order: `getByRole` → `getByLabel` → `getByPlaceholder`/`getByText` → `getByTestId` → CSS. Never XPath.
